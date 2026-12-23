@@ -1,0 +1,4 @@
+# Videos originales y entregas: pesados y privados
+agencia/videos/*
+!agencia/videos/.gitkeep
+agencia/entregas/**/*.mp4
