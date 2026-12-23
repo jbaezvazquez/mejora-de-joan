@@ -4,6 +4,54 @@ _23 de diciembre de 2026_
 
 **Alcance:** este análisis usa informes públicos de tendencias, leídos a través de resúmenes de búsqueda. No incluye tu cuenta ni videos vistos directamente: TikTok no mostró sus videos al navegador automático. No hay datos específicos del público hispanohablante.
 
+## Tus tres referencias (empieza por aquí)
+
+Datos leídos en tus grabaciones de pantalla del 23 de diciembre. Muestran unos 8-12 segundos de cada video, no el final completo.
+
+| Video | Me gusta | Guardados | Compartidos | Guardados por cada 100 me gusta | Compartidos por cada 100 me gusta |
+|---|---|---|---|---|---|
+| danrrizz (oct. 2023) | 105,8 mil | 19,4 mil | 6.257 | 18 | 6 |
+| Irwing Solis (16 mar.) | 54,4 mil | 16,1 mil | 2.582 | **30** | 5 |
+| bryanperezfit (5 dic.) | 12,8 mil | 2.664 | 1.446 | 21 | **11** |
+
+**Qué tienen en común**
+- Imagen muy oscura, casi en silueta. Los de danrrizz e Irwing usan tono azulado y apenas muestran la cara.
+- Texto blanco pequeño en el centro, que aparece poco a poco: hay que quedarse para terminar la frase.
+- Hablan de cómo se siente la persona, no de músculos ni de técnica.
+- Tomas sencillas: mancuernas, banca, flexiones, dominadas.
+
+**Qué hace distinto cada uno**
+- **Irwing:** una palabra cada vez. Habla de escapar del ruido y del estrés. Es el que más se guarda en proporción.
+- **danrrizz:** pregunta, "No funciona así" y respuesta. Mensaje de fe.
+- **bryanperezfit:** compara gimnasio e iglesia y alterna tomas de los dos. Es el que más se comparte en proporción.
+
+### Tres videos nuevos con ese estilo
+
+Los textos son originales. Los clips de `videos-tiktok/` ya traen la animación sobre fondo negro y sin sonido.
+
+**A. Ya no pesa igual** (16 s, `1-ya-no-pesa-igual.mp4`)
+- Texto: "Hay días que no vengo a ponerme fuerte. Vengo a no romperme. A soltar aquí lo que no le cuento a nadie. Y cuando salgo, el problema sigue ahí. Pero ya no pesa igual."
+- Tomas: manos cogiendo mancuernas (0-5 s), auriculares y mirada al suelo (5-10 s), serie de espaldas (10-13 s), salir por la puerta (13-16 s).
+- Descripción: ¿Qué vienes a soltar tú?
+
+**B. ¿Le pediste fuerza a Dios?** (14 s, `2-le-pediste-fuerza.mp4`)
+- Texto: "¿Le pediste fuerza a Dios? No te la dio hecha. Te dio un peso. Y otro día para levantarlo. No te quitó la carga… Te enseñó a cargarla."
+- Tomas: cabeza baja en la banca (0-4 s), manos en la barra (4-9 s), última repetición (9-14 s).
+- Descripción: Mándaselo a quien hoy lo necesita.
+- Publícalo solo si la fe es parte de ti.
+
+**C. El gym y la vida** (16 s, `3-el-gym-y-la-vida.mp4`)
+- Texto: "El gym y la vida tienen algo en común: nadie puede levantar el peso por ti. En uno cargas hierro. En la otra, lo que te tocó. Pero en los dos, lo que hoy te pesa mañana es tu calentamiento."
+- Tomas: flexiones o dominadas alternadas con tu vida real: trabajo, calle, casa.
+- Descripción: Etiqueta a quien entrena contigo.
+
+### Montaje en CapCut
+
+1. Proyecto 9:16. Pon tus tomas, a cámara lenta si puedes.
+2. Baja brillo y exposición, y enfría la temperatura.
+3. Superposición: añade el clip de texto a pantalla completa. En **Empalme/Mezcla**, elige **Pantalla/Filtro** (*Screen*): el negro desaparece.
+4. Exporta sin música y añade la canción dentro de TikTok. Que el cambio fuerte caiga en la última frase.
+
 ## 1. Qué está funcionando
 
 | Señal | Dato | Cómo usarlo |
@@ -59,12 +107,12 @@ Son ideas originales basadas en esos patrones. Cuenta solo cosas que te hayan pa
 
 | Día | Semana 1 | Semana 2 |
 |---|---|---|
-| Lunes | Guion 1 | Guion 1 con otra excusa |
-| Martes | Guion 2 | Guion 2 con otra frase |
-| Miércoles | Guion 4 | Guion 4 con otro error |
+| Lunes | **Video A** | Guion 1 con otra excusa |
+| Martes | Guion 1 | Guion 2 con otra frase |
+| Miércoles | **Video C** | Guion 4 con otro error |
 | Jueves | Guion 5 | Tendencia activa esa semana |
 | Viernes | **1 de enero: serie, día 1** | Serie, día 8 |
-| Sábado | Guion 3 | Video largo de 1-2 min con tu historia |
+| Sábado | **Video B** (o guion 3) | Video largo de 1-2 min con tu historia |
 | Domingo | Descanso y revisión | Revisión y decisión |
 
 Desde el 1 de enero, la serie sale cada día como publicación corta, además de lo que marca la tabla. Si es demasiado, quita los otros guiones antes que la serie.
