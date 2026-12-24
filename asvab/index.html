@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Estudio AFQT</title>
+<meta name="claude:search" content="App de estudio en español para el AFQT, el puntaje principal del ASVAB, con preguntas originales en inglés. Lecciones desde cero, las cuatro secciones con cada pregunta traducida y explicada paso a paso, haz el simulacro con tiempo al estilo CAT-ASVAB, repasa errores y estudia vocabulario con tarjetas. Se ve como una hoja de respuestas de burbujas roja y blanca. ASVAB practice test, military entrance exam prep, quiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1718);--ink:light-dark(#25262b,#f5eeee);--red:light-dark(#c8324b,#a82a40);--rt:light-dark(#b3243d,#ff93a3);--pale:light-dark(#fdeaed,#33232a);--line:light-dark(#eba9b4,#74424d);--dim:light-dark(#5e5a60,#c0b2b5);--pen:light-dark(#3a3b42,#e6dcdd);--yel:#ffc629;--ok:light-dark(#176b66,#6fd3ca)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Overpass,"Segoe UI",sans-serif;overflow-x:clip}
+header,main{padding-inline:max(5vw,16px)}header>*,main>*{max-width:1040px;margin-inline:auto}
+header{background:var(--red);color:#fff;padding-block:22px}
+main{padding-block:26px 60px}
+h1,h2,h3{line-height:1.1;margin:0 0 10px;font-weight:800}h1{font-size:clamp(32px,6vw,48px)}h2{font-size:26px}h3{font-size:19px}
+p{margin:0 0 14px;max-width:66ch}small,.dim{color:var(--dim);font-size:15px}
+button{font:inherit;font-weight:600;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:24px;min-height:46px;padding:8px 20px;cursor:pointer}
+button:not(:disabled):hover{border-color:var(--rt)}button:focus-visible,a:focus-visible{outline:3px solid var(--rt);outline-offset:3px}header button:focus-visible{outline-color:#fff}
+button.go{background:var(--yel);border-color:var(--yel);color:#25262b}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+section{margin-bottom:40px}
+#hoja{border-top:3px solid var(--rt)}
+#hoja button{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr) 62px;gap:4px 18px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:11px 8px}
+#hoja button:nth-child(odd){background:var(--pale)}#hoja button:hover b{text-decoration:underline}
+#hoja b,#hoja small{display:block;line-height:1.25}#hoja small{font-weight:400}
+.dots{display:flex;flex-wrap:wrap;gap:4px}.dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--rt)}.dots .y{background:var(--pen);border-color:var(--pen)}.dots .n{background:linear-gradient(135deg,transparent 42%,var(--rt) 42% 58%,transparent 58%)}
+.pc{text-align:right;font-weight:800;font-size:20px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600;margin-bottom:8px}.top #t{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--pale);margin-bottom:24px}.bar i{display:block;height:100%;background:var(--rt)}
+.q{font-size:20px;white-space:pre-line}.quiz{max-width:760px}
+svg{display:block;width:100%;max-width:460px;height:auto}
+svg .s{fill:var(--pale);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}svg .l{fill:none;stroke:var(--rt);stroke-width:2.5}svg .d{fill:var(--rt)}svg text{fill:var(--ink);font:600 13px Overpass,sans-serif;text-anchor:middle}
+.fig{margin-bottom:18px}
+.ops{display:grid;gap:10px;margin-bottom:18px}.ops.f{grid-template-columns:1fr 1fr}.ops svg{max-width:210px;margin:auto}
+.ops button{display:flex;gap:14px;align-items:center;text-align:left;border-radius:28px;padding:9px 14px;opacity:1}
+.ops.f button{flex-direction:column;align-items:flex-start;border-radius:18px}
+.ops u{flex:none;width:30px;height:30px;border:2px solid var(--rt);border-radius:50%;display:grid;place-items:center;text-decoration:none;color:var(--rt);font-size:15px;line-height:1}
+.ops .on{border-color:var(--pen)}.ops .on u{background:var(--pen);border-color:var(--pen);color:var(--bg)}
+.ops .si{border-color:var(--ok);border-width:3px}.ops .no{border-color:var(--rt);border-width:3px;border-style:dashed}
+.why{background:var(--pale);padding:16px 18px;border-radius:14px;margin-bottom:18px}.why p:last-child{margin:0}.why h4{margin:0 0 2px;font-size:17px;color:var(--rt)}.why p{white-space:pre-line}.why ul{margin:0 0 14px;padding-left:20px}
+.lec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 32px;margin-bottom:28px}.lec p{margin:0}.lec h3{color:var(--rt);margin-bottom:4px}
+.res{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;margin-bottom:14px;max-width:760px}.res .bar{grid-column:1/-1;height:14px;margin:0}
+.big{font-size:64px;font-weight:800;line-height:1;margin-bottom:6px}
+.card{min-height:230px;width:100%;max-width:560px;border-radius:18px;background:var(--pale);display:grid;place-content:center;text-align:center;font-size:19px;margin-bottom:16px}.card b{font-size:34px;display:block;line-height:1.2}
+details{border-bottom:1px solid var(--line);padding:12px 0;max-width:760px}summary{cursor:pointer;font-weight:600;min-height:30px}details>*:not(summary){margin-top:12px}
+a{color:var(--rt)}header p{margin-bottom:16px}
+@media(max-width:640px){#hoja button{grid-template-columns:minmax(0,1fr) 62px}.dots{grid-column:1/-1;grid-row:2}.dots i{width:12px;height:12px}}
+</style></head><body>
+<header id="cab"></header><main id="app"><p>Cargando…</p></main>
+<script src="preguntas.js"></script><script src="generadores.js"></script><script src="explicaciones.js"></script><script src="lecciones.js"></script><script src="app.js"></script>
+</body></html>
