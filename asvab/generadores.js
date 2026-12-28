@@ -46,6 +46,16 @@ const AR = {
   aumento() { const a = R(20, 200, 20), p = P([10, 20, 25, 50]), b = a * (100 + p) / 100;
     return num(`The price of a tool rose from ${$(a)} to ${$(b)}. What was the percent increase?`, p, [b - a, p + 5, Math.round((b - a) / b * 100)], `Aumento: ${$(b - a)}. Se divide entre el precio ORIGINAL: ${n(b - a)} ÷ ${a} = ${p}%.`, v => n(v) + '%'); }
 };
+Object.assign(AR, {
+  conversion() { const [g, p, k] = P([['feet', 'inches', 12], ['yards', 'feet', 3], ['pounds', 'ounces', 16], ['gallons', 'quarts', 4]]), a = R(3, 12), up = P([0, 1]);
+    return up ? num(`How many ${g} are in ${a * k} ${p}?`, a, [a * k * k, a + k, a * 2], `De pequeña a grande se divide: ${a * k} ÷ ${k} = ${a} ${g}.`) : num(`How many ${p} are in ${a} ${g}?`, a * k, [a + k, a * 10, a * k / 2], `De grande a pequeña se multiplica: ${a} × ${k} = ${a * k} ${p}.`); },
+  secuencia() { const a = R(2, 15), d = R(3, 9), t = i => a + d * i; return num(`What number comes next? ${t(0)}, ${t(1)}, ${t(2)}, ${t(3)}, ...`, t(4), [t(4) + d, t(4) - 1, t(4) + 2], `Sube ${d} cada vez: ${t(3)} + ${d} = ${t(4)}.`); },
+  mediana() { const s = new Set(); while (s.size < 5) s.add(R(2, 30)); const l = mix([...s]); const o = [...l].sort((a, b) => a - b); if (l[2] === o[2]) return AR.mediana();
+    return num(`What is the median of ${l.join(', ')}?`, o[2], [l[2], o[4] - o[0], o[3]], `Ordenados: ${o.join(', ')}. El de en medio es ${o[2]}.`); },
+  ecuacion() { const x = R(3, 12), a = R(2, 6), b = R(2, 15), W = { 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six' }[a]; return num(`${W} times a number, increased by ${b}, is ${a * x + b}. What is the number?`, x, [a * x, x + b, x + 2], `${a}x + ${b} = ${a * x + b}. Resta ${b}: ${a}x = ${a * x}. Divide entre ${a}: x = ${x}.`); }
+});
+const fr = (a, b) => { const g = gcd(a, b); return b / g === 1 ? `${a / g}` : `${a / g}/${b / g}`; };
+const pos = (q, r, bad, x) => { const o = [r]; for (const b of bad) if (o.length < 4 && !o.includes(b)) o.push(b); return { q, o, x }; };
 const MK = {
   lineal() { const a = R(2, 9), x = R(2, 12), b = R(1, 20);
     return num(`If ${a}x + ${b} = ${a * x + b}, what is x?`, x, [x + 1, x - 1, a * x], `Resta ${b}: ${a}x = ${a * x}. Divide entre ${a}: x = ${x}.`); },
@@ -76,6 +86,18 @@ const MK = {
   mcm() { const [a, b, m] = P([[6, 8, 24], [4, 10, 20], [9, 12, 36], [8, 12, 24], [10, 15, 30], [6, 9, 18]]);
     return num(`What is the least common multiple of ${a} and ${b}?`, m, [a * b, gcd(a, b), m * 3], `Múltiplos de ${b}: el primero que también se divide entre ${a} es ${m}.`); }
 };
+Object.assign(MK, {
+  sumaFraccion() { let b, d; do { b = R(2, 7); d = R(2, 7); } while (gcd(b, d) > 1); const a = R(1, b - 1), c = R(1, d - 1), m = a * d + c * b, z = b * d;
+    return pos(`${a}/${b} + ${c}/${d} = ?`, fr(m, z), [fr(a + c, b + d), fr(a + c, z), fr(m + 1, z), fr(m + 2, z), fr(m + 3, z)], `Abajo: ${b} × ${d} = ${z}. Arriba: ${a} × ${d} + ${c} × ${b} = ${m}. Resultado: ${m}/${z}${fr(m, z) === m + '/' + z ? '' : ' = ' + fr(m, z)}.`); },
+  divFraccion() { const b = R(2, 7), d = R(3, 8); const a = R(1, b - 1), c = R(2, d - 1); return pos(`${a}/${b} ÷ ${c}/${d} = ?`, fr(a * d, b * c), [fr(a * c, b * d), fr(b * c, a * d), fr(a * d + 1, b * c), fr(a * d + 2, b * c), fr(a * d + 3, b * c)], `Voltea la segunda: ${a}/${b} × ${d}/${c} = ${a * d}/${b * c}${fr(a * d, b * c) === a * d + '/' + b * c ? '' : ' = ' + fr(a * d, b * c)}.`); },
+  mixto() { const n = R(2, 7), b = R(3, 9); let a; do a = R(1, b - 1); while (gcd(a, b) > 1); return pos(`Write ${n} ${a}/${b} as an improper fraction.`, `${n * b + a}/${b}`, [`${n + a}/${b}`, `${n * a}/${b}`, `${n * b}/${b}`, `${n * b + a + 1}/${b}`, `${n * b + a + 2}/${b}`], `${n} × ${b} = ${n * b}. ${n * b} + ${a} = ${n * b + a}. Queda ${n * b + a}/${b}.`); },
+  aPorcentaje() { const b = P([4, 5, 10, 20, 25]); let a; do a = R(1, b - 1); while (gcd(a, b) > 1); const r = a * 100 / b; return num(`What is ${a}/${b} written as a percent?`, r, [a * 10 + b, 100 - r, a * b], `100 ÷ ${b} = ${100 / b}. ${100 / b} × ${a} = ${r}%.`, v => n(v) + '%'); },
+  notacion() { const e = R(3, 7), m = R(11, 98), f = m / 10, U = k => [...String(k)].map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join(''); if (m % 10 === 0) return MK.notacion(); return { q: `Write ${(m * 10 ** (e - 1)).toLocaleString('en-US')} in scientific notation.`, o: [`${f} × 10${U(e)}`, `${f} × 10${U(e - 1)}`, `${m} × 10${U(e)}`, `${f} × 10${U(e + 1)}`], x: `El punto queda en ${f} y se movió ${e} lugares: ${f} × 10${U(e)}.` }; },
+  absoluto() { const a = R(2, 9), b = a + R(2, 9), c = R(2, 9); return num(`|${a} − ${b}| + ${c} = ?`, b - a + c, [a + b + c, Math.abs(a - b + c), b - a], `Dentro: ${a} − ${b} = −${b - a}. Sin signo: ${b - a}. ${b - a} + ${c} = ${b - a + c}.`); },
+  decimales() { const a = R(2, 9), b = R(11, 49), r = a * b, f = (v, k) => String(+(v / 10 ** k).toFixed(k)); return pos(`0.${a} × ${b / 10} = ?`, f(r, 2), [f(r, 1), f(r, 3), String(r)], `${a} × ${b} = ${r}. Hay ${b % 10 ? 'dos cifras decimales en total' : 'que mover el punto dos lugares contando el cero'}: ${f(r, 2)}.`); },
+  sistema() { const y = R(1, 8), x = y + R(1, 8); return num(`If x + y = ${x + y} and x − y = ${x - y}, what is x?`, x, [y, 2 * x, x + y], `Suma las ecuaciones: 2x = ${2 * x}. x = ${x}. Comprueba: y = ${y}.`); },
+  perimetro() { const w = R(3, 9), l = w + R(1, 9), p = 2 * (l + w); return num(`A rectangle has a perimeter of ${p} and a width of ${w}. What is its length?`, l, [p - w, p - 2 * w, l + w], `${p} ÷ 2 = ${l + w}. ${l + w} − ${w} = ${l}.`); }
+});
 const EI = {
   ohmI() { const r = R(2, 12), i = R(2, 10); return num(`What current flows through a resistor of ${r} ohms connected to ${r * i} volts?`, i, [r * r * i, r * i - r, i + 2], `Ley de Ohm: I = V ÷ R = ${r * i} ÷ ${r} = ${i} A.`, u('amps')); },
   ohmV() { const r = R(3, 20), i = R(2, 9); return num(`A current of ${i} amps flows through a resistor of ${r} ohms. What is the voltage?`, r * i, [r + i, r / i, r * i * 2], `V = I × R = ${i} × ${r} = ${r * i} V.`, u('volts')); },

@@ -89,7 +89,19 @@ WK: [
 ["The commander praised their fortitude.","strength in difficulty","good fortune","speed","fine weapons","Fortitude = fortaleza ante la adversidad."],
 ["The witness gave a plausible explanation.","believable","impossible","polite","lengthy","Plausible = verosímil, creíble."],
 ["Supplies were adequate for the trip.","enough","lacking","heavy","costly","Adequate = suficiente."],
-["The soldiers were vigilant all night.","watchful","asleep","violent","cold","Vigilant = alerta."]
+["The soldiers were vigilant all night.","watchful","asleep","violent","cold","Vigilant = alerta."],
+["Benevolent most nearly means","kind","wealthy","cruel","brave","Benevolent = benévolo, bondadoso. Bene significa bien."],
+["Chronic most nearly means","constant","sudden","painful","brief","Chronic = crónico, que dura mucho. Chron significa tiempo."],
+["Credible most nearly means","believable","famous","doubtful","generous","Credible = creíble. Cred significa creer."],
+["Assist most nearly means","help","attend","sit","prevent","To assist = ayudar. «Asistir» a un lugar es to attend."],
+["Sensible most nearly means","reasonable","emotional","delicate","foolish","Sensible = sensato. «Sensible» en español es sensitive."],
+["Eventually most nearly means","in the end","possibly","never","right away","Eventually = con el tiempo, al final. No significa «tal vez»."],
+["Weary most nearly means","tired","dressed","cautious","strange","Weary = cansado. No confundas con wary, que es cauteloso."],
+["Hinder most nearly means","obstruct","assist","follow","hide","To hinder = estorbar, obstaculizar."],
+["Durable most nearly means","long-lasting","difficult","flexible","cheap","Durable = duradero, resistente."],
+["Rely most nearly means","depend","lie","repeat","relax","To rely = depender, confiar en."],
+["Swift most nearly means","fast","sweet","clean","smooth","Swift = veloz."],
+["Seldom most nearly means","rarely","often","alone","soon","Seldom = rara vez."]
 ],
 PC: [
 ["Hypothermia occurs when the body loses heat faster than it can produce it. Early signs include shivering and clumsiness. As the condition worsens, shivering may stop, which is a sign of serious danger rather than recovery.\n\nAccording to the passage, when a person with hypothermia stops shivering, the person","may be getting worse","has recovered","is producing more heat","was never in danger","El texto dice que dejar de temblar es señal de peligro serio, no de recuperación."],
@@ -105,7 +117,13 @@ PC: [
 ["Honeybees tell one another where to find food by dancing. The angle of the dance shows direction relative to the sun, and its length shows distance.\n\nWhat does the length of the dance tell other bees?","How far away the food is","What kind of food it is","Which direction to fly","How much food there is","El ángulo indica dirección; la duración indica distancia."],
 ["The town council postponed the vote on the new park. Members said they needed more information about the cost before they could make a responsible decision.\n\nIn this passage, the word postponed means","delayed","canceled","won","repeated","Postponed = aplazado. Esperan más información para votar después."],
 ["Coffee prices rose sharply last year after frost damaged crops in several growing regions. With fewer beans available, roasters had to pay more, and they passed the cost on to customers.\n\nThe rise in coffee prices was caused mainly by","crop damage from frost","customers drinking more coffee","new taxes on roasters","a surplus of beans","Causa y efecto: la helada dañó las cosechas, hubo menos granos y subió el precio."],
-["While electric cars produce no exhaust, making their batteries requires a great deal of energy. Over its lifetime, however, a typical electric car still causes less pollution than a gasoline car.\n\nWith which statement would the author most likely agree?","Electric cars are not free of pollution, but they are cleaner overall","Electric cars pollute more than gasoline cars","Batteries take no energy to make","Gasoline cars produce no exhaust","El autor reconoce un defecto y luego, con «however», concluye que contaminan menos."]
+["While electric cars produce no exhaust, making their batteries requires a great deal of energy. Over its lifetime, however, a typical electric car still causes less pollution than a gasoline car.\n\nWith which statement would the author most likely agree?","Electric cars are not free of pollution, but they are cleaner overall","Electric cars pollute more than gasoline cars","Batteries take no energy to make","Gasoline cars produce no exhaust","El autor reconoce un defecto y luego, con «however», concluye que contaminan menos."],
+["Although penguins cannot fly, their wings are far from useless. Stiff and flat, they work like paddles and drive the birds through the water at impressive speeds.\n\nAccording to the passage, penguins use their wings to","swim","fly short distances","keep warm","fight other birds","Las alas funcionan como remos (paddles) en el agua: sirven para nadar."],
+["Unfortunately, many drivers check their phones at red lights, believing it is safe. Yet their attention can stay on the message for several seconds after the light turns green.\n\nThe author's attitude toward this habit is one of","disapproval","approval","amusement","indifference","«Unfortunately» muestra que al autor le parece mal, y luego explica el peligro."],
+["Lena studied the sky, pulled the boat onto the sand, and tied it to a tree with a double knot. Then she carried the food basket into the cabin and closed the shutters.\n\nLena is most likely preparing for","a storm","a fishing trip","a picnic","a long nap","Mirar el cielo, asegurar el bote y cerrar las ventanas son pistas de una tormenta."],
+["The museum is open from Tuesday through Sunday. Admission is free on the first Sunday of each month; on all other days, adults pay eight dollars and children pay three.\n\nOn a regular Saturday, how much would one adult and two children pay?","$14","$11","$19","Nothing","Adulto $8 más dos niños a $3 cada uno: 8 + 6 = 14."],
+["The new manager was a taciturn man. He answered questions with a nod or a single word, and weeks passed before anyone heard him speak a full sentence.\n\nIn this passage, the word taciturn means","quiet","friendly","angry","talkative","Casi no habla: el resto del texto explica la palabra."],
+["Before refrigerators were common, families kept food cold in wooden iceboxes. A delivery worker brought a new block of ice every few days, and the melted water had to be emptied by hand.\n\nThe passage suggests that iceboxes","required regular attention","ran on electricity","were made of metal","froze food quickly","Había que recibir hielo y vaciar el agua cada pocos días: pedían atención constante."]
 ],
 MK: [
 ["What is the product of (x + 3)(x − 3)?","x² − 9","x² + 9","x² − 6x − 9","x² + 6x + 9","Diferencia de cuadrados: (a + b)(a − b) = a² − b²."],

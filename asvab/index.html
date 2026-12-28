@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><title>Estudio AFQT</title>
-<meta name="claude:search" content="App de estudio en español para el AFQT, el puntaje principal del ASVAB, con preguntas originales en inglés. Lecciones desde cero, las cuatro secciones con cada pregunta traducida y explicada paso a paso, haz el simulacro con tiempo al estilo CAT-ASVAB, repasa errores y estudia vocabulario con tarjetas. Se ve como una hoja de respuestas de burbujas roja y blanca. ASVAB practice test, military entrance exam prep, quiz.">
+<meta name="claude:search" content="App de estudio en español para el AFQT, el puntaje principal del ASVAB, con preguntas originales en inglés. Lecciones desde cero, las cuatro secciones con cada pregunta traducida y explicada paso a paso, sigue un repaso intenso de 7 días con enlaces a videos de YouTube, haz el simulacro con tiempo al estilo CAT-ASVAB, repasa errores y estudia vocabulario con tarjetas. Se ve como una hoja de respuestas de burbujas roja y blanca. ASVAB practice test, military entrance exam prep, quiz.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
 <style>
@@ -39,7 +39,7 @@ svg .s{fill:var(--pale);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round
 .ops .on{border-color:var(--pen)}.ops .on u{background:var(--pen);border-color:var(--pen);color:var(--bg)}
 .ops .si{border-color:var(--ok);border-width:3px}.ops .no{border-color:var(--rt);border-width:3px;border-style:dashed}
 .why{background:var(--pale);padding:16px 18px;border-radius:14px;margin-bottom:18px}.why p:last-child{margin:0}.why h4{margin:0 0 2px;font-size:17px;color:var(--rt)}.why p{white-space:pre-line}.why ul{margin:0 0 14px;padding-left:20px}
-.lec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 32px;margin-bottom:28px}.lec p{margin:0}.lec h3{color:var(--rt);margin-bottom:4px}
+.lec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 32px;margin-bottom:28px}.lec p{margin:0;white-space:pre-line}#dias button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:11px 8px}#dias{border-top:3px solid var(--rt);margin-bottom:28px}#dias u{width:32px;height:32px;border:2px solid var(--rt);border-radius:50%;display:grid;place-items:center;text-decoration:none;color:var(--rt);line-height:1}#dias .y{background:var(--pen);border-color:var(--pen);color:var(--bg)}.vid{list-style:none;padding:0;margin:0 0 28px;max-width:760px}.vid li{padding:10px 0;border-bottom:1px solid var(--line)}.vid small{display:block}.lec h3{color:var(--rt);margin-bottom:4px}
 .res{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;margin-bottom:14px;max-width:760px}.res .bar{grid-column:1/-1;height:14px;margin:0}
 .big{font-size:64px;font-weight:800;line-height:1;margin-bottom:6px}
 .card{min-height:230px;width:100%;max-width:560px;border-radius:18px;background:var(--pale);display:grid;place-content:center;text-align:center;font-size:19px;margin-bottom:16px}.card b{font-size:34px;display:block;line-height:1.2}
@@ -48,5 +48,5 @@ a{color:var(--rt)}header p{margin-bottom:16px}
 @media(max-width:640px){#hoja button{grid-template-columns:minmax(0,1fr) 62px}.dots{grid-column:1/-1;grid-row:2}.dots i{width:12px;height:12px}}
 </style></head><body>
 <header id="cab"></header><main id="app"><p>Cargando…</p></main>
-<script src="preguntas.js"></script><script src="generadores.js"></script><script src="explicaciones.js"></script><script src="lecciones.js"></script><script src="app.js"></script>
+<script src="preguntas.js"></script><script src="generadores.js"></script><script src="explicaciones.js"></script><script src="lecciones.js"></script><script src="repaso.js"></script><script src="app.js"></script>
 </body></html>

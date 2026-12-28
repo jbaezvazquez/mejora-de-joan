@@ -18,7 +18,7 @@ const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; 
 const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 let P = load('asvab-p', { q: {}, ex: [] }), S = load('asvab-s', null), doc = null, tick = 0, cards = null, les = null, busy = 0, dirty = 0;
 const merge = (a, b) => { const q = { ...a.q }; for (const k in b.q || {}) if (!q[k] || b.q[k][0] > q[k][0]) q[k] = [...b.q[k]];
-  const ex = [...a.ex]; for (const e of b.ex || []) if (!ex.some(x => x.t === e.t)) ex.push({ ...e }); return { q, ex: ex.sort((x, y) => x.t - y.t).slice(-40) }; };
+  const ex = [...a.ex]; for (const e of b.ex || []) if (!ex.some(x => x.t === e.t)) ex.push({ ...e }); return { q, ex: ex.sort((x, y) => x.t - y.t).slice(-40), d: { ...a.d, ...b.d } }; };
 const push = async () => { if (!doc) return; if (busy) { dirty = 1; return; } busy = 1;
   try { do { dirty = 0; await doc.set(JSON.parse(JSON.stringify(P))); } while (dirty); } catch {} busy = 0; };
 const save = () => { store('asvab-p', P); push(); };
@@ -59,6 +59,7 @@ function home() {
   head(`<h1>Estudio AFQT</h1><p>Preguntas en inglés, como en el examen. Cada una traducida y explicada desde cero.</p><div class="row">
     ${S ? '<button class="go" data-a="resume">Continuar donde quedé</button>' : ''}
     <button ${S ? '' : 'class="go"'} data-a="afqt">Simulacro AFQT</button>${SOLO_AFQT ? '' : '<button data-a="full">Simulacro completo</button>'}
+    <button data-a="plan">Repaso intenso de 7 días</button>
     <button data-a="err" ${w ? '' : 'disabled'}>Repasar errores (${w})</button><button data-a="voc">Vocabulario</button><button data-a="guia">El examen desde cero</button></div>`);
   $('app').innerHTML = `<section><h2>Tu hoja de respuestas</h2><p class="dim">Toca una sección para ver su lección desde cero y practicar. Burbuja llena: acertada la última vez. Tachada: por repasar.</p>
     <div id="hoja">${SEC.map(([c, en, es]) => { const l = ids(c), k = l.filter(i => P.q[i]?.[2]).length;
@@ -72,7 +73,7 @@ const bar = (n, ok, of) => `<div class="res"><span>${esc(n)}</span><b>${ok} de $
 
 function practice() {
   const q = S.qs[S.i];
-  if (!q) { const ok = S.r.filter((r, i) => r === S.qs[i].a).length, n = S.name; const f = review(S.qs, S.r); mini(n);
+  if (!q) { if (S.dia && !P.d?.[S.dia]) { P.d = { ...P.d, [S.dia]: Date.now() }; save(); } const ok = S.r.filter((r, i) => r === S.qs[i].a).length, n = S.name; const f = review(S.qs, S.r); mini(n);
     $('app').innerHTML = `<h2>Práctica terminada</h2><div class="big">${ok} de ${S.qs.length}</div><p>${ok === S.qs.length ? 'Todo correcto.' : 'Las que fallaste quedaron en «Repasar errores».'}</p><div class="row" style="margin-bottom:28px"><button class="go" data-a="${S.c ? 'again' : 'home'}">${S.c ? 'Otras 10' : 'Volver al inicio'}</button>${S.c ? '<button data-a="home">Volver al inicio</button>' : ''}</div>${f}`; return; }
   const sel = S.r[S.i], done = sel !== undefined; mini(S.name);
   $('app').innerHTML = `<div class="quiz"><div class="top"><span>Pregunta ${S.i + 1} de ${S.qs.length}</span></div><div class="bar"><i style="width:${(S.i + done) / S.qs.length * 100}%"></i></div>
@@ -101,20 +102,28 @@ function finish() {
 }
 function vocab() { const W = BANCO.WK, r = W[cards.l[cards.i]], w = r[0].match(/^(\w+) most nearly means$/); mini('Vocabulario');
   $('app').innerHTML = `<p class="dim">Tarjeta ${cards.i + 1} de ${cards.l.length}. Toca para voltear.</p><button class="card" data-a="flip">${cards.f ? `<span><b lang="en">${esc(r[1])}</b>${esc(r[5])}</span>` : `<b lang="en">${esc(w[1])}</b>`}</button><div class="row"><button data-a="prev" ${cards.i ? '' : 'disabled'}>Anterior</button><button class="go" data-a="nextc">Siguiente</button></div>`; }
-function lesson() { const x = les === 'EX', L = x ? EXAMEN : LECCION[les]; mini(x ? 'El examen desde cero' : sec(les)[1]);
+const vids = l => `<ul class="vid" role="list">${l.map(i => { const [t, c, n, d] = VIDEO[i]; return `<li><a href="https://www.youtube.com/watch?v=${i}">${esc(t)}</a><small>${esc(c)}, ${n.toLocaleString('en-US')} vistas${d ? `, dura ${d}` : ''}</small></li>`; }).join('')}</ul>`;
+function plan() { mini('Repaso intenso');
+  $('app').innerHTML = `<h2>7 días para el AFQT</h2><p>Cada día: lee la lección, mira al menos un video, haz las preguntas y estudia 10 minutos de Vocabulario. Calcula unas dos horas; de los videos largos basta ver la parte del tema del día. Si tienes más tiempo antes del examen, haz el plan dos veces.</p>
+    <div id="dias">${DIAS.map((d, i) => `<button data-s="R${i + 1}"><u class="${P.d?.[i + 1] ? 'y' : ''}">${i + 1}</u><b>${esc(d.t)}</b><small>${P.d?.[i + 1] ? 'Hecho' : ''}</small></button>`).join('')}</div>
+    <h2>Videos más vistos por tema</h2><p class="dim">Elegidos entre los de más vistas de cada tema del AFQT, según YouTube el 28 de diciembre de 2026. Están en inglés, menos el de Jorge Abarca; YouTube suele ofrecer subtítulos traducidos en el botón de ajustes.</p>${vids(Object.keys(VIDEO))}`; }
+function dayPage(k) { const d = DIAS[k - 1]; mini(`Día ${k} de 7`);
+  $('app').innerHTML = `<h2>${esc(d.t)}</h2><p>${esc(d.m)}</p><div class="lec">${d.l.map(([t, x]) => `<div><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join('')}</div><h2>Videos de hoy</h2>${vids(d.v)}<button class="go" data-a="dia">Hacer las preguntas del día ${k}</button>`; }
+const daySet = k => DIAS[k - 1].q.flatMap(i => i[2] === '*' ? pick(i.slice(0, 2), +i.slice(3)) : [make(i)]);
+function lesson() { if (les === 'R') return plan(); if (les[0] === 'R') return dayPage(+les[1]); const x = les === 'EX', L = x ? EXAMEN : LECCION[les]; mini(x ? 'El examen desde cero' : sec(les)[1]);
   $('app').innerHTML = `<h2>${x ? 'El examen desde cero' : sec(les)[2] + ' desde cero'}</h2><div class="lec">${L.map(([t, d]) => `<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>${x ? '<button class="go" data-a="home">Elegir una sección</button>' : '<button class="go" data-a="prac">Practicar 10 preguntas</button>'}`; }
 function draw() { clearTimeout(tick); if (les) lesson(); else if (cards) vocab(); else if (!S || S.hide) home(); else S.m === 'e' ? test() : practice(); }
 
 const ended = () => S && (S.m === 'e' ? S.k >= S.parts.length : S.i >= S.qs.length);
 const train = c => { start(pick(c, 10), sec(c)[1]); S.c = c; keep(); };
 const A = {
-  home() { if (les) les = null; else if (cards) cards = null; else if (ended()) S = null; else if (S) S.hide = 1; keep(); },
+  home() { if (les) les = /^R\d/.test(les) ? 'R' : null; else if (cards) cards = null; else if (ended()) S = null; else if (S) S.hide = 1; keep(); },
   resume() { S.hide = 0; keep(); },
   afqt() { exam(AFQT, 'Simulacro AFQT'); }, full() { exam(SEC.map(s => s[0]), 'Simulacro completo'); },
   err() { start(GEN.mix(wrong()).slice(0, 20).map(make), 'Repaso de errores'); }, again() { train(S.c); },
   voc() { cards = { l: GEN.mix(BANCO.WK.map((r, i) => / most nearly means$/.test(r[0]) ? i : -1).filter(i => i >= 0)), i: 0, f: 0 }; },
   flip() { cards.f = !cards.f; }, prev() { cards.i--; cards.f = 0; }, nextc() { cards.i = (cards.i + 1) % cards.l.length; cards.f = 0; },
-  next() { S.i++; S.es = 0; keep(); }, esp() { S.es = 1; keep(); }, guia() { les = 'EX'; }, prac() { const c = les; les = null; train(c); }, begin() { S.end = Date.now() + sec(cur().c)[4] * 6e4; keep(); },
+  next() { S.i++; S.es = 0; keep(); }, esp() { S.es = 1; keep(); }, guia() { les = 'EX'; }, plan() { les = 'R'; }, dia() { const k = +les[1]; les = null; start(daySet(k), `Repaso, día ${k}`); S.dia = k; keep(); }, prac() { const c = les; les = null; train(c); }, begin() { S.end = Date.now() + sec(cur().c)[4] * 6e4; keep(); },
   send() { const p = cur(); if (S.sel == null) return; p.r[S.i] = S.sel; S.sel = null; if (++S.i >= p.qs.length) { S.k++; S.i = 0; S.end = 0; } keep(); }
 };
 function choose(i) { if (!S || S.hide || cards || les || ended()) return;
