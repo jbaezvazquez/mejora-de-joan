@@ -29,7 +29,7 @@ const AR = {
     return num(`How much simple interest does ${$(p)} earn in ${t} years at ${r}% per year?`, i, [p * r / 100, i * 10, p + i], `Interés = capital × tasa × tiempo = ${p} × ${r / 100} × ${t} = ${$(i)}.`, $); },
   horasExtra() { const w = R(12, 24, 2), e = R(2, 10, 2), r = 40 * w + e * w * 1.5;
     return num(`A worker earns ${$(w)} an hour for the first 40 hours and time and a half for overtime. How much does the worker earn for ${40 + e} hours?`, r, [(40 + e) * w, (40 + e) * w * 1.5, 40 * w + e * w * 2], `40 × ${w} = ${$(40 * w)}. Extra: ${e} × ${$(w * 1.5)} = ${$(e * w * 1.5)}. Total ${$(r)}.`, $); },
-  razon() { const a = R(2, 4), b = a + R(1, 4), k = R(6, 15);
+  razon() { const a = R(2, 4), b = a + R(1, 4), k = R(6, 15); if (gcd(a, b) > 1) return AR.razon();
     return num(`The ratio of trucks to cars in a lot is ${a} to ${b}. If there are ${a * k} trucks, how many cars are there?`, b * k, [a * k + b, (a + b) * k, b * k - k], `${a * k} ÷ ${a} = ${k}. Autos: ${b} × ${k} = ${b * k}.`); },
   porcentajeDe() { const t = R(40, 200, 20), p = P([15, 20, 30, 35, 45, 60, 75]), c = t * p / 100;
     return num(`In a company of ${t} soldiers, ${c} are qualified marksmen. What percent are qualified?`, p, [100 - p, p + 5, p - 5], `${c} ÷ ${t} = ${p / 100}, es decir ${p}%.`, v => n(v) + '%'); },
@@ -94,7 +94,7 @@ Object.assign(MK, {
   aPorcentaje() { const b = P([4, 5, 10, 20, 25]); let a; do a = R(1, b - 1); while (gcd(a, b) > 1); const r = a * 100 / b; return num(`What is ${a}/${b} written as a percent?`, r, [a * 10 + b, 100 - r, a * b], `100 ÷ ${b} = ${100 / b}. ${100 / b} × ${a} = ${r}%.`, v => n(v) + '%'); },
   notacion() { const e = R(3, 7), m = R(11, 98), f = m / 10, U = k => [...String(k)].map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join(''); if (m % 10 === 0) return MK.notacion(); return { q: `Write ${(m * 10 ** (e - 1)).toLocaleString('en-US')} in scientific notation.`, o: [`${f} × 10${U(e)}`, `${f} × 10${U(e - 1)}`, `${m} × 10${U(e)}`, `${f} × 10${U(e + 1)}`], x: `El punto queda en ${f} y se movió ${e} lugares: ${f} × 10${U(e)}.` }; },
   absoluto() { const a = R(2, 9), b = a + R(2, 9), c = R(2, 9); return num(`|${a} − ${b}| + ${c} = ?`, b - a + c, [a + b + c, Math.abs(a - b + c), b - a], `Dentro: ${a} − ${b} = −${b - a}. Sin signo: ${b - a}. ${b - a} + ${c} = ${b - a + c}.`); },
-  decimales() { const a = R(2, 9), b = R(11, 49), r = a * b, f = (v, k) => String(+(v / 10 ** k).toFixed(k)); return pos(`0.${a} × ${b / 10} = ?`, f(r, 2), [f(r, 1), f(r, 3), String(r)], `${a} × ${b} = ${r}. Hay ${b % 10 ? 'dos cifras decimales en total' : 'que mover el punto dos lugares contando el cero'}: ${f(r, 2)}.`); },
+  decimales() { const a = R(2, 9), b = R(1, 4) * 10 + R(1, 9), r = a * b, f = (v, k) => String(+(v / 10 ** k).toFixed(k)); return pos(`0.${a} × ${b / 10} = ?`, f(r, 2), [f(r, 1), f(r, 3), String(r)], `${a} × ${b} = ${r}. Hay dos cifras decimales en total: ${f(r, 2)}.`); },
   sistema() { const y = R(1, 8), x = y + R(1, 8); return num(`If x + y = ${x + y} and x − y = ${x - y}, what is x?`, x, [y, 2 * x, x + y], `Suma las ecuaciones: 2x = ${2 * x}. x = ${x}. Comprueba: y = ${y}.`); },
   perimetro() { const w = R(3, 9), l = w + R(1, 9), p = 2 * (l + w); return num(`A rectangle has a perimeter of ${p} and a width of ${w}. What is its length?`, l, [p - w, p - 2 * w, l + w], `${p} ÷ 2 = ${l + w}. ${l + w} − ${w} = ${l}.`); }
 });

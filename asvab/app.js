@@ -35,7 +35,8 @@ const pick = (c, n) => { const all = GEN.mix(ids(c)), w = i => !P.q[i] ? 1 : P.q
   const s = all.sort((a, b) => w(a) - w(b)).slice(0, n), g = Object.keys(GEN[c] || {}); let i = 0;
   while (s.length < n) s.push(c + '-' + g[i++ % g.length]); return GEN.mix(s).map(make); };
 
-const start = (list, name) => { S = { m: 'p', name, qs: list, i: 0, r: [] }; keep(); draw(); };
+// Un simulacro a medias queda guardado en prev mientras se practica otra cosa.
+const start = (list, name) => { const prev = S && !ended() && S.m === 'e' ? S : S?.prev || null; S = { m: 'p', name, qs: list, i: 0, r: [], prev }; keep(); draw(); };
 const exam = (codes, name) => { S = { m: 'e', name, codes, k: 0, i: 0, end: 0, parts: codes.map(c => ({ c, qs: pick(c, sec(c)[3]), r: [] })) }; keep(); draw(); };
 const cur = () => S.m === 'e' ? S.parts[S.k] : S;
 
@@ -43,10 +44,11 @@ const cur = () => S.m === 'e' ? S.parts[S.k] : S;
 const head = h => { $('cab').innerHTML = h; };
 const mini = t => head(`<div class="row" style="justify-content:space-between"><b>${esc(t)}</b><button data-a="home">Salir</button></div>`);
 const opts = (q, sel, show) => `<div class="ops ${q.of ? 'f' : ''}">` + q.o.map((o, i) => `<button data-o="${i}" ${show ? 'disabled' : ''} class="${show ? (i === q.a ? 'si' : i === sel ? 'no' : '') : ''} ${i === sel ? 'on' : ''}"${q.of ? ` aria-label="Figura ${'ABCD'[i]}"` : ''}><u>${'ABCD'[i]}</u>${q.of ? o : `<span lang="en">${esc(o)}</span>`}</button>`).join('') + '</div>';
-const body = q => `<p class="q" lang="en">${esc(q.q)}</p>${q.fig ? `<div class="fig">${q.fig}</div>` : ''}`;
+const key = id => id.slice(0, 2) === 'WK' && CLAVE[id.slice(2) - 30];
+const body = q => `<p class="q" lang="en">${key(q.id) ? esc(q.q).replace(key(q.id), '<u>$&</u>') : esc(q.q)}</p>${q.fig ? `<div class="fig">${q.fig}</div>` : ''}`;
 // Explicación desde cero: traducción, idea básica y pasos con los números de esta pregunta.
 const exp = id => { const g = id[2] === '-', e = g ? EXPLICA[id] : EXPLICA[id.slice(0, 2)][id.slice(2)]; if (id.slice(0, 2) !== 'WK') return { t: e[0], d: e[1], g };
-  const n = +id.slice(2), w = BANCO.WK[n][0].match(/^(\w+) most/); return { t: w ? `¿Qué opción significa casi lo mismo que «${w[1]}»?` : `«${FRASES[n - 30]}»\n\n¿Qué significa la palabra clave de la oración?`, d: `${e[0]}\n${e[1]}`, w: 1 }; };
+  const n = +id.slice(2), w = BANCO.WK[n][0].match(/^(\w+) most/); return { t: w ? `¿Qué opción significa casi lo mismo que «${w[1]}»?` : `«${FRASES[n - 30]}»\n\n¿Qué significa «${CLAVE[n - 30]}» en esta oración?`, pre: w ? 0 : `Elige la opción que significa casi lo mismo que la palabra subrayada, «${CLAVE[n - 30]}». La traducción completa aparece al contestar, para no darte la respuesta.`, d: `${e[0]}\n${e[1]}`, w: 1 }; };
 const why = (q, sel) => { const e = exp(q.id), L = 'ABCD'[q.a];
   return `<div class="why" role="status"><h3>${sel === q.a ? `Correcto: ${L}` : `${sel == null ? 'Sin responder. ' : ''}La respuesta es ${L}`}</h3>
     <h4>Qué te preguntan</h4><p>${esc(e.t)}</p>
@@ -57,7 +59,7 @@ const clock = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 function home() {
   const w = wrong().length;
   head(`<h1>Estudio AFQT</h1><p>Preguntas en inglés, como en el examen. Cada una traducida y explicada desde cero.</p><div class="row">
-    ${S ? '<button class="go" data-a="resume">Continuar donde quedé</button>' : ''}
+    ${S ? '<button class="go" data-a="resume">Continuar: ' + esc(S.name) + '</button>' : ''}
     <button ${S ? '' : 'class="go"'} data-a="afqt">Simulacro AFQT</button>${SOLO_AFQT ? '' : '<button data-a="full">Simulacro completo</button>'}
     <button data-a="plan">Repaso intenso de 7 días</button>
     <button data-a="err" ${w ? '' : 'disabled'}>Repasar errores (${w})</button><button data-a="voc">Vocabulario</button><button data-a="guia">El examen desde cero</button></div>`);
@@ -74,10 +76,10 @@ const bar = (n, ok, of) => `<div class="res"><span>${esc(n)}</span><b>${ok} de $
 function practice() {
   const q = S.qs[S.i];
   if (!q) { if (S.dia && !P.d?.[S.dia]) { P.d = { ...P.d, [S.dia]: Date.now() }; save(); } const ok = S.r.filter((r, i) => r === S.qs[i].a).length, n = S.name; const f = review(S.qs, S.r); mini(n);
-    $('app').innerHTML = `<h2>Práctica terminada</h2><div class="big">${ok} de ${S.qs.length}</div><p>${ok === S.qs.length ? 'Todo correcto.' : 'Las que fallaste quedaron en «Repasar errores».'}</p><div class="row" style="margin-bottom:28px"><button class="go" data-a="${S.c ? 'again' : 'home'}">${S.c ? 'Otras 10' : 'Volver al inicio'}</button>${S.c ? '<button data-a="home">Volver al inicio</button>' : ''}</div>${f}`; return; }
+    $('app').innerHTML = `<h2>Práctica terminada</h2><div class="big">${ok} de ${S.qs.length}</div><p>${ok === S.qs.length ? 'Todo correcto.' : 'Las que fallaste quedaron en «Repasar errores».'}</p><div class="row" style="margin-bottom:28px"><button class="go" data-a="${S.c ? 'again' : 'home'}">${S.c ? 'Otras 10' : S.dia ? 'Volver al plan' : 'Volver al inicio'}</button>${S.c ? '<button data-a="home">Volver al inicio</button>' : ''}</div>${f}`; return; }
   const sel = S.r[S.i], done = sel !== undefined; mini(S.name);
   $('app').innerHTML = `<div class="quiz"><div class="top"><span>Pregunta ${S.i + 1} de ${S.qs.length}</span></div><div class="bar"><i style="width:${(S.i + done) / S.qs.length * 100}%"></i></div>
-    ${body(q)}${opts(q, sel, done)}${done ? `${why(q, sel)}<button class="go" id="sig" data-a="next">Siguiente</button>` : S.es ? `<div class="why" role="status"><h4>En español</h4><p>${esc(exp(q.id).t)}</p></div>` : '<button data-a="esp">Ver la pregunta en español</button>'}</div>`;
+    ${body(q)}${opts(q, sel, done)}${done ? `${why(q, sel)}<button class="go" id="sig" data-a="next">Siguiente</button>` : S.es ? `<div class="why" role="status"><h4>En español</h4><p>${esc(exp(q.id).pre || exp(q.id).t)}</p></div>` : '<button data-a="esp">Ver la pregunta en español</button>'}</div>`;
   if (done) $('sig').focus({ preventScroll: true });
 }
 function test() {
@@ -117,7 +119,7 @@ function draw() { clearTimeout(tick); if (les) lesson(); else if (cards) vocab()
 const ended = () => S && (S.m === 'e' ? S.k >= S.parts.length : S.i >= S.qs.length);
 const train = c => { start(pick(c, 10), sec(c)[1]); S.c = c; keep(); };
 const A = {
-  home() { if (les) les = /^R\d/.test(les) ? 'R' : null; else if (cards) cards = null; else if (ended()) S = null; else if (S) S.hide = 1; keep(); },
+  home() { if (les) les = /^R\d/.test(les) ? 'R' : null; else if (cards) cards = null; else if (ended()) { if (S.dia) les = 'R'; S = S.prev || null; if (S) S.hide = 1; } else if (S) S.hide = 1; keep(); },
   resume() { S.hide = 0; keep(); },
   afqt() { exam(AFQT, 'Simulacro AFQT'); }, full() { exam(SEC.map(s => s[0]), 'Simulacro completo'); },
   err() { start(GEN.mix(wrong()).slice(0, 20).map(make), 'Repaso de errores'); }, again() { train(S.c); },
@@ -132,7 +134,8 @@ function choose(i) { if (!S || S.hide || cards || les || ended()) return;
 document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; const { a, o, s } = b.dataset;
   if (o !== undefined) return choose(+o); if (s) les = s; else if (a) A[a](); else return; draw(); scrollTo(0, 0); });
 document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const i = 'abcd'.indexOf(e.key.toLowerCase()), j = '1234'.indexOf(e.key); if (e.key.length === 1 && Math.max(i, j) >= 0) choose(Math.max(i, j)); });
-if (S && !ended()) S.hide = 1; else S = null;
+if (S && ended()) S = S.prev || null;
+if (S) S.hide = 1;
 draw();
 
 // Progreso entre dispositivos cuando la app corre publicada en claude.ai; si no, queda en este navegador.
